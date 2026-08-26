@@ -14,10 +14,10 @@ class StoreContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'gender' => 'required|integer|in:1,2,3', //  integer|in:1,2,3 に修正
-            'email' => 'required|string|email|max:255',
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'gender' => 'required', //  integer|in:1,2,3 に修正
+            'email' => 'required|email',
             'tel' => 'required|string|regex:/^[0-9]{10,11}$/', //  string|regex に修正
             'address' => 'required|string|max:255',
             'building' => 'nullable|string|max:255',
@@ -31,7 +31,11 @@ class StoreContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'required' => ':attributeは必須項目です。',
+        'first_name.required' => '名を入力してください。',
+        'last_name.required' => '姓を入力してください。',
+        'gender.required' => '性別を選択してください。',
+        'email.required' => 'メールアドレスを入力してください。',
+        'email.email' => 'メールアドレスはメール形式で入力してください。',
         ];
     }
 }
